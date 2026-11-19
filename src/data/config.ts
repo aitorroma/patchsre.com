@@ -13,3 +13,10 @@ export const config = {
  distributions:['Debian','Ubuntu','RHEL','AlmaLinux','Rocky','Oracle Linux','CentOS','Fedora','Arch','Alpine','openSUSE'],
 };
 export const command = `mcp add patch ${config.mcp} --header "Authorization: Bearer pmk_…"`;
+// Plugin para Claude Code y Codex (github.com/NimboxSRE/patch-agent): MCP de Patch, skills y patch-watch.
+export const pluginRepo = 'https://github.com/NimboxSRE/patch-agent';
+export const installs = [
+ `claude plugin marketplace add NimboxSRE/patch-agent\nclaude plugin install patch@nimboxsre`,
+ `codex plugin marketplace add NimboxSRE/patch-agent\ncodex plugin add patch@nimboxsre\nexport PATCH_TOKEN=pmk_…`,
+ command,
+];

@@ -83,3 +83,6 @@
 .coordination-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--red)}.coordination-link:hover{text-decoration:underline}
 
 .pricing-coming-soon{text-align:center}.pricing-coming-soon .section-heading{max-width:700px;margin-bottom:25px}.pricing-coming-soon h2{font-size:clamp(40px,5vw,64px)}
+
+.agent-panels>*{min-width:0}.install-tabs{display:flex;gap:4px;margin-left:12px;min-width:0;overflow-x:auto;scrollbar-width:none}.install-tabs::-webkit-scrollbar{display:none}.install-tabs button{background:none;border:0;border-radius:6px;color:#c9c4bf;font-size:14px;line-height:1.4;padding:4px 11px;white-space:nowrap;cursor:pointer}.install-tabs button:hover{color:#fff;background:#ffffff12}.install-tabs button[aria-selected=true]{background:#4a4845;color:#fff;font-weight:600}.install-tabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}.code-terminal pre[hidden]{display:none}.install-note{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.55}.install-note a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:600px){.install-tabs{margin-left:6px;gap:2px}.install-tabs button{font-size:12px;padding:3px 8px}.install-note{font-size:13px}}

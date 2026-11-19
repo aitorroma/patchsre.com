@@ -43,6 +43,9 @@ test('mobile menu keyboard and copy',async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.emulateMedia({reducedMotion:'reduce'});
  await page.locator('.menu-toggle').click();await expect(page.locator('#navigation')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('.menu-toggle')).toBeFocused();await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded','false');
+ await page.locator('[data-copy]').click();expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('claude plugin install patch@nimboxsre');
+ await page.getByRole('tab',{name:'Codex'}).click();await expect(page.locator('#install-panel-1')).toBeVisible();await expect(page.locator('#install-panel-0')).toBeHidden();
+ await page.getByRole('tab',{name:'Codex'}).press('ArrowRight');await expect(page.locator('#install-tab-2')).toBeFocused();await expect(page.locator('#install-tab-2')).toHaveAttribute('aria-selected','true');
  await page.locator('[data-copy]').click();expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('Authorization: Bearer pmk_…');
 });
 test('static links, legal pages and schema',async({page})=>{
