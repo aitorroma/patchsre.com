@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` contiene el sitio listo para cualquier alojamiento estático. No requiere servidor de aplicación, CDN, variables de entorno ni claves.
+`dist/` contiene el sitio listo para cualquier alojamiento estático. La compilación no requiere servidor de aplicación, variables de entorno ni claves.
 
 ## Estado de precios
 
@@ -21,8 +21,9 @@ npm run preview
 
 ## Contenido y estructura
 
-- `src/data/es.ts`, `src/data/en.ts`: todos los textos por idioma, legales y FAQ incluidos.
-- `src/data/config.ts`: **único fichero de precios, límites, cifras de ejemplo y URLs**. Cambia aquí checkout, alta gratuita, precio por servidor, mínimo, clientes incluidos y cifras. El CTA principal usa signup; el plan Gratis usa solicitud por email hasta que exista el alta automática sin pago.
+- `src/data/es.ts`, `src/data/en.ts`: textos de portada, navegación y FAQ por idioma.
+- `src/data/legal.ts`: titular compartido y contenido bilingüe de aviso legal, privacidad y cookies.
+- `src/data/config.ts`: **único fichero de precios, límites, cifras de ejemplo y URLs**. Cambia aquí checkout, alta gratuita, precio por servidor, mínimo, clientes incluidos y cifras. Los CTA de alta gratuita usan correo hasta que haya una ruta pública de registro que funcione; el inicio de sesión sigue en el panel.
 - `src/components/`: un componente Astro por sección; mockups en HTML/SVG/CSS, no capturas del producto.
 - `src/layouts/Layout.astro`: cabecera/pie comunes, metadatos, canonical, idiomas y CSP.
 - `src/styles/global.css`: diseño fiel a referencias, Inter local, oscuro automático, responsive y movimiento reducido.
@@ -35,7 +36,7 @@ npm run preview
 2. Dos idiomas estáticos, sin detección automática ni scripts de traducción. Precios/cifras compartidos para evitar divergencias.
 3. Formulario POST nativo, válido sin JavaScript. JS sincroniza servidores, estima su coste y activa marca blanca al elegir dominio propio. El checkout debe aplicar también esa inclusión al recibir el POST sin JS.
 4. **No se inventan precios de extras**: el total muestra el coste base y «extras desde presupuesto · consúltanos» cuando proceda. El pago confirma el importe. Clientes ilimitados: no se ha inventado recargo para clientes por encima de los incluidos.
-5. CSP exactamente como se solicita, sin scripts ejecutables inline. El único bloque inline es JSON-LD de tipo `application/ld+json`: datos estructurados no ejecutables para SEO, no JavaScript. No hay scripts de pago, analítica ni cookies.
+5. CSP sin JavaScript ejecutable inline. El JSON-LD es de SEO, no ejecutable. El layout carga el beacon externo de NimWAF y su CSP permite la conexión correspondiente. El beacon comunica datos de visita y puede usar almacenamiento local; no es un script de pago.
 6. Conversación ilustrativa completa y progresiva: una hora por fila; firma con clave de agente aprobada. Los mensajes se leen incluso sin JS o con movimiento reducido. En móvil se muestra el resumen de dos filas del mockup y la actividad completa queda en un desplegable nativo.
 7. Datos y métricas de mockups etiquetados como ejemplos; sin nombres de clientes reales. «Verificación» es desplegable con teclado.
 
@@ -45,8 +46,8 @@ npm run preview
 - Aprobar importes y condiciones de extras, y textos «desde»; hoy no hay importes inventados.
 - Validar cifras 359/545 y postura 96/100, tiempos «en minutos», escenario de 7/4/3 servidores, identificador CVE y kernel ilustrativos. No son telemetría en directo.
 - Revisar las afirmaciones de firma, snapshots, deshacer, aislamiento y ubicación europea con el responsable de producto.
-- Revisar CTA signup frente a solicitud de acceso gratis, URL y contrato POST de checkout (`hosts`, `clients`, `whitelabel`, `domain`, `company`, `email`). No se ha enviado una compra real durante las pruebas.
-- **Todos los textos legales son provisionales y están marcados PENDIENTE DE REVISIÓN LEGAL**. Completar titular, NIF, domicilio, responsable, base jurídica, conservación, destinatarios, derechos y condiciones de contratación.
+- Validar la URL de alta si se vuelve a activar el registro directo, y revisar URL y contrato POST de checkout (`hosts`, `clients`, `whitelabel`, `domain`, `company`, `email`). No se ha enviado una compra real durante las pruebas.
+- El titular de Patch utiliza los datos confirmados del aviso público de NimBox SRE. Antes de desplegar, validar con el responsable los plazos reales de conservación, proveedores y transferencias, y si la configuración de NimWAF justifica el almacenamiento sin solicitar consentimiento. El aviso público no sustituye las condiciones del panel ni un acuerdo de tratamiento. Si se activa checkout, actualizar la política para ese flujo.
 - Revisión editorial de la traducción inglesa y las mismas condiciones comerciales.
 
 ## Pruebas

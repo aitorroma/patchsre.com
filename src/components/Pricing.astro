@@ -3,7 +3,7 @@ import {config} from '../data/config';import {fill,money} from '../data/utils';c
 ---
 {!config.pricingPublished ? (
   <section id="precios" class="section container pricing-coming-soon reveal" aria-labelledby="pricing-title">
-    <div class="section-heading"><span class="section-tag">{p.tag}</span><h2 id="pricing-title">{p.comingSoon}</h2><p>{p.comingSoonBody}</p></div>
+    <div class="section-heading"><span class="section-tag">{p.tag}</span><h2 id="pricing-title">{p.comingSoon}</h2><p>{fill(p.comingSoonBody)}</p></div>
     <a class="button secondary" href={config.contact}>{p.consult}</a>
   </section>
 ) : (

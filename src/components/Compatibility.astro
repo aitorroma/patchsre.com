@@ -1,0 +1,50 @@
+---
+import {config} from '../data/config';
+import Icon from './Icon.astro';
+const {t}=Astro.props;
+const c=t.compatibility;
+---
+<section id="compatibilidad" class="section container reveal" aria-labelledby="compatibility-title">
+  <div class="section-heading">
+    <span class="section-tag">{c.tag}</span>
+    <h2 id="compatibility-title">{c.title}</h2>
+    <p>{c.intro}</p>
+  </div>
+  <div class="compatibility-grid">
+    <article class="card coverage">
+      <h3>{c.linux}</h3>
+      <dl>
+        {config.linuxCoverage.map((platforms,i)=><div>
+          <dt>{c.linuxCapabilities[i]}</dt>
+          <dd>{platforms}</dd>
+        </div>)}
+      </dl>
+      <p class="architecture">{c.linuxArch}</p>
+    </article>
+    <div class="coverage-side">
+      <article class="card coverage">
+        <h3>Windows</h3>
+        <p>{c.windows}</p>
+        <p class="architecture">{c.windowsArch}</p>
+      </article>
+      <article id="shirudo" class="card coverage shirudo">
+        <h3><Icon name="shield" size={23}/> Shirudo</h3>
+        <p><strong>{c.shirudoLead}</strong> {c.shirudo}</p>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .compatibility-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+  .coverage-side{display:grid;gap:22px}
+  .coverage h3{display:flex;align-items:center;gap:10px;font-size:25px;margin-bottom:12px}
+  .coverage p,.coverage dd{line-height:1.6}
+  .coverage dl{margin:0}
+  .coverage dl div{border-top:1px solid var(--line);padding-block:12px}
+  .coverage dt{font-weight:700}
+  .coverage dd{margin:4px 0 0}
+  .architecture{color:var(--muted);font-size:.875rem;margin-top:12px}
+  .shirudo{border-inline-start:4px solid var(--red);scroll-margin-top:100px}
+  .shirudo svg{color:var(--red);flex:none}
+  @media(max-width:768px){.compatibility-grid{grid-template-columns:1fr}}
+</style>

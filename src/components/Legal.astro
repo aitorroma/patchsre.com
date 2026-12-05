@@ -1,4 +1,52 @@
 ---
-import Layout from '../layouts/Layout.astro';const {t,index}=Astro.props;
+import Layout from '../layouts/Layout.astro';
+import {legalDocuments, operator} from '../data/legal';
+import type es from '../data/es';
+import type en from '../data/en';
+
+interface Props {
+  t: typeof es | typeof en;
+  index: 0 | 1 | 2;
+}
+
+const {t, index} = Astro.props;
+const isEs = t.lang === 'es';
+const root = isEs ? '/' : '/en/';
+const doc = legalDocuments[isEs ? 'es' : 'en'][index];
+const heading = index === 1
+  ? (isEs ? 'Responsable del tratamiento' : 'Data controller')
+  : (isEs ? 'Titular del sitio' : 'Website operator');
+const title = t.legal.names[index];
 ---
-<Layout t={t} title={`${t.legal.names[index]} · Patch by NimboxSRE`} description={t.legal.intro}><article class="section container legal"><span class="section-tag">{t.legal.pending}</span><h1>{t.legal.names[index]}</h1><p>{t.legal.intro}</p><p>{t.legal.bodies[index]}</p><a class="button secondary" href={t.lang==='en'?'/en/':'/'}>{t.legal.back}</a></article></Layout>
+<Layout t={t} title={`${title} · Patch by NimboxSRE`} description={doc.intro}>
+  <article class="section container legal">
+    <span class="section-tag">{t.legal.tag}</span>
+    <h1>{title}</h1>
+    <p>{doc.intro}</p>
+    {index !== 2 && <section>
+      <h2>{heading}</h2>
+      <dl>
+        <dt>{isEs ? 'Nombre' : 'Name'}</dt><dd>{operator.name}</dd>
+        <dt>{isEs ? 'NIF' : 'Spanish tax ID'}</dt><dd>{operator.taxId}</dd>
+        <dt>{isEs ? 'Domicilio' : 'Address'}</dt><dd>{operator.address}, {isEs ? 'España' : 'Spain'}</dd>
+        <dt>{isEs ? 'Correo' : 'Email'}</dt><dd><a href={`mailto:${operator.email}`}>{operator.email}</a></dd>
+      </dl>
+    </section>}
+    {doc.sections.map(section => <section>
+      <h2>{section.title}</h2>
+      <p>{section.text}{section.link && <> <a href={section.link.href}>{section.link.label}</a>.</>}</p>
+    </section>)}
+    {index !== 1 && <p><a href={`${root}privacidad/`}>{t.legal.names[1]}</a></p>}
+    {index === 1 && <p><a href={`${root}cookies/`}>{t.legal.names[2]}</a></p>}
+    <a class="button secondary" href={root}>{t.legal.back}</a>
+  </article>
+</Layout>
+
+<style>
+  h2{font-size:clamp(22px,3vw,30px);margin-top:30px}
+  dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+  dt{font-weight:600}
+  dd{margin:0;overflow-wrap:anywhere}
+  a:not(.button){text-decoration:underline;text-underline-offset:.2em}
+  @media(max-width:480px){dl{grid-template-columns:1fr;gap:6px}dd:not(:last-child){margin-bottom:10px}}
+</style>
