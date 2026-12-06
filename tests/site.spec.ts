@@ -158,7 +158,7 @@ for(const lang of ['es','en']){
   await expect(page).toHaveURL(/#compatibilidad$/);
   const windows=page.locator('#compatibilidad article').filter({has:page.getByRole('heading',{name:'Windows',exact:true})});
   await expect(windows).toContainText(isEs?'actualizaciones de seguridad':'security updates');
-  await expect(windows).toContainText(isEs?'Patch no analiza CVE individuales en Windows':'Patch does not scan for individual CVEs on Windows');
+  await expect(windows).toContainText(isEs?'las CVE del sistema por su compilación':'system CVEs from the build number');
   await expect(page.locator('#shirudo')).toContainText(isEs?'Mitigaciones firmadas sin reinicio':'Signed mitigations without rebooting');
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
   expect(schema.operatingSystem).toEqual(['Linux','Windows']);
