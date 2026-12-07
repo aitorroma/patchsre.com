@@ -10,10 +10,9 @@ export const config = {
  prices:{msp:1.5,pro:1}, limits:{freeHosts:5,freeClients:1,minHosts:50,defaultHosts:100,includedClients:10,proHosts:1000,sliderMax:5000},
  figures:{discarded:359,total:545,ports:0,posture:96,affected:7,notExposed:4,patched:3,exampleClients:30,exampleHosts:800,cve:'CVE-2026-31431',kernel:'6.8.0-149'},
  linuxCoverage:[
-  'Debian, Raspbian, Ubuntu, Alpine, Rocky Linux, AlmaLinux, Oracle Linux, RHEL 8+, CloudLinux, Arch Linux, CachyOS, Manjaro, EndeavourOS',
+  'Debian, Raspbian, Ubuntu, Alpine, Rocky Linux, AlmaLinux, Oracle Linux, RHEL 7+, Amazon Linux, CloudLinux, SLES 12/15, openSUSE Leap, Photon OS, Azure Linux, Mageia, openEuler, Arch Linux, CachyOS, Manjaro, EndeavourOS',
   'Proxmox VE',
-  'CentOS, RHEL 7, Amazon Linux, Fedora',
-  'openSUSE Leap',
+  'CentOS, Fedora',
  ],
 };
 export const command = `mcp add patch ${config.mcp} --header "Authorization: Bearer pmk_…"`;
