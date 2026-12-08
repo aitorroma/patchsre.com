@@ -1,0 +1,4 @@
+Contact: mailto:security@patchsre.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, ca, en
+Canonical: https://patchsre.com/.well-known/security.txt
