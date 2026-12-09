@@ -1,0 +1,19 @@
+---
+const {t}=Astro.props;
+const l=t.limitations;
+---
+<section id="limitaciones" class="section container reveal" aria-labelledby="limitations-title">
+  <div class="section-heading">
+    <span class="section-tag">{l.tag}</span>
+    <h2 id="limitations-title">{l.title}</h2>
+    <p>{l.intro}</p>
+  </div>
+  <div class="limitations-grid">
+    {l.items.map((item:string[])=><article class="card"><h3>{item[0]}</h3><p>{item[1]}</p></article>)}
+  </div>
+</section>
+<style>
+  .limitations-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .limitations-grid h3{font-size:1.1rem;margin-bottom:8px}
+  .limitations-grid p{line-height:1.6;margin:0}
+</style>
